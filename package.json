@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hussen9004/ahtaj-ttbyq-mlahzat-llandrwyd-adafh-mlah.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hussen9004/ahtaj-ttbyq-mlahzat-llandrwyd-adafh-mlah/issues"
+  },
+  "homepage": "https://github.com/hussen9004/ahtaj-ttbyq-mlahzat-llandrwyd-adafh-mlah#readme"
+}
