@@ -113,8 +113,12 @@ export default function App() {
 
   const deleteNote = useCallback((noteId: string) => {
     setNotes((prev) => prev.filter((n) => n.id !== noteId));
-    goBack();
-  }, [viewHistory]);
+    setViewHistory((h) => h.slice(0, -1));
+    setView((prev) => {
+      // Go to the previous view in history, or home
+      return { screen: 'home' };
+    });
+  }, []);
 
   // ─── Section CRUD ──────────────────────────────────────────────────────
   const updateSection = useCallback((updated: SectionFolder) => {
