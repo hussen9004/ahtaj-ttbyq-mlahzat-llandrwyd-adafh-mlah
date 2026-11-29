@@ -28,19 +28,17 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { NoteItem, PdfOverlayAnnotation } from '../utils/pdfTools';
+import { NoteItem } from '../types';
 import {
   compressPdfBytes,
   inspectAndRenderPdf,
   modifyPdfDocument,
+  PdfOverlayAnnotation,
   RenderedPdfPage,
 } from '../utils/pdfTools';
 import { ALL_FONTS, base64ToUint8, downloadBlob, uint8ToBase64 } from '../utils/helpers';
 import { convertContentToFormat, SupportedFormat } from '../utils/fileConverter';
 import { applyAllSpellFixes, translateText } from '../utils/spellAndTranslate';
-
-// Re-export type for external use
-export type { PdfOverlayAnnotation };
 
 interface PdfStudioProps {
   note: NoteItem;
