@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-cairo: 'Cairo', sans-serif;
+  }
+
+  html, body {
+    font-family: 'Cairo', 'Tajawal', 'Inter', system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+  }
+}
+
+/* 3D File & Folder Open/Close Animations */
+@keyframes folderOpen3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(10deg) rotateY(-12deg) scale(0.92) translateY(20px);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) rotateY(2deg) scale(1.01) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes folderClose3D {
+  0% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(16deg) scale(0.9) translateY(24px);
+  }
+}
+
+@keyframes pageFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-14deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-folder-open {
+  animation: folderOpen3D 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center right;
+}
+
+.animate-folder-close {
+  animation: folderClose3D 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-page-flip {
+  animation: pageFlipIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ruled Paper Backgrounds */
+.paper-ruled-solid {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(148, 163, 184, 0.32) 31px,
+    rgba(148, 163, 184, 0.32) 32px
+  );
+  background-position: 0 12px;
+}
+
+.paper-ruled-dashed {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(148, 163, 184, 0.35) 31px,
+    rgba(148, 163, 184, 0.35) 32px
+  ),
+  repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 6px,
+    rgba(15, 23, 42, 0.95) 6px,
+    rgba(15, 23, 42, 0.95) 12px
+  );
+}
+
+.paper-ruled-dashed-svg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='32'%3E%3Cline x1='0' y1='31' x2='12' y2='31' stroke='%2394a3b8' stroke-opacity='0.38' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Rectangular underline box inside rich text */
+.rect-underline {
+  display: inline;
+  border-bottom: 4px solid currentColor;
+  padding-bottom: 2px;
+  background: linear-gradient(to top, rgba(251, 191, 36, 0.25) 35%, transparent 35%);
+  border-radius: 2px;
+}
+
+/* Rich editor content styling */
+.note-richtext ol {
+  list-style-type: decimal;
+  padding-inline-start: 1.75rem;
+  margin: 0.4rem 0;
+}
+
+.note-richtext ul {
+  list-style-type: disc;
+  padding-inline-start: 1.75rem;
+  margin: 0.4rem 0;
+}
+
+.note-richtext hr.line-solid {
+  border: none;
+  border-top: 2px solid currentColor;
+  opacity: 0.65;
+  margin: 0.75rem 0;
+}
+
+.note-richtext hr.line-dashed {
+  border: none;
+  border-top: 2px dashed currentColor;
+  opacity: 0.65;
+  margin: 0.75rem 0;
+}
+
+.note-richtext hr.line-double {
+  border: none;
+  border-top: 4px double currentColor;
+  opacity: 0.75;
+  margin: 0.75rem 0;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
