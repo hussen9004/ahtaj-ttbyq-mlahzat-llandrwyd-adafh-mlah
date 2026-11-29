@@ -1,0 +1,12 @@
+{
+  "appId": "com.modawin.notespro",
+  "appName": "مُدوِّن برو | Modawin Pro",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0f172a"
+  }
+}
