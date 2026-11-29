@@ -1,0 +1,29 @@
+{
+  "name": "مُدوِّن برو | Modawin Pro Notes & PDF",
+  "short_name": "مُدوِّن برو",
+  "description": "تطبيق ملاحظات ومستندات PDF ذكي ثنائي اللغة للأندرويد مع الأشكال والصوت والماسح والتحويل والضغط والقفل",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/?shared=1",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
